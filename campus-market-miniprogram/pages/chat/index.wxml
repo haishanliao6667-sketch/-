@@ -1,0 +1,38 @@
+<view wx:if="{{loading}}" class="empty">加载中…</view>
+
+<scroll-view
+  wx:else
+  class="msg-list"
+  scroll-y
+  scroll-into-view="{{scrollTo}}"
+  scroll-with-animation
+>
+  <view wx:if="{{messages.length === 0}}" class="empty">还没有消息，打个招呼吧</view>
+
+  <view
+    wx:for="{{messages}}"
+    wx:key="id"
+    id="msg-{{index + 1}}"
+    class="msg-row {{item.mine ? 'mine' : 'theirs'}}"
+  >
+    <view class="bubble {{item.mine ? 'bubble-mine' : 'bubble-theirs'}}">
+      <text class="bubble-text">{{item.content}}</text>
+    </view>
+    <view class="msg-time">
+      {{item.timeText}}<text wx:if="{{item.mine}}"> · {{item.statusText}}</text>
+    </view>
+  </view>
+</scroll-view>
+
+<view class="input-bar">
+  <input
+    class="input"
+    placeholder="发消息…"
+    value="{{input}}"
+    confirm-type="send"
+    bindinput="onInput"
+    bindconfirm="send"
+    adjust-position
+  />
+  <view class="send-btn {{input ? '' : 'disabled'}}" bindtap="send">{{sending ? '发送中' : '发送'}}</view>
+</view>

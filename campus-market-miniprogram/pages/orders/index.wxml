@@ -1,0 +1,49 @@
+<view class="role-bar">
+  <view class="role-item {{role === 'all' ? 'active' : ''}}" data-role="all" bindtap="switchRole">全部</view>
+  <view class="role-item {{role === 'buyer' ? 'active' : ''}}" data-role="buyer" bindtap="switchRole">我买到的</view>
+  <view class="role-item {{role === 'seller' ? 'active' : ''}}" data-role="seller" bindtap="switchRole">我卖出的</view>
+</view>
+
+<view class="container">
+  <view wx:if="{{loaded && list.length === 0}}" class="empty">还没有订单</view>
+
+  <view wx:for="{{list}}" wx:key="id" class="card order">
+    <view class="row-between order-head">
+      <text class="muted">{{item.timeText}}</text>
+      <text class="tag {{item.statusClass}}">{{item.statusText}}</text>
+    </view>
+
+    <view class="row order-item" data-id="{{item.itemId}}" bindtap="openItem">
+      <image wx:if="{{item.itemImage}}" class="order-img" src="{{item.itemImage}}" mode="aspectFill" />
+      <view wx:else class="order-img order-img-placeholder">无图</view>
+      <view class="grow order-body">
+        <view class="order-title ellipsis-2">{{item.itemTitle}}</view>
+        <view class="row-between order-price-row">
+          <text class="price">¥{{item.amountText}}</text>
+          <text class="muted">{{role === 'buyer' ? '卖家' : '买家'}}：{{role === 'buyer' ? item.seller.nickname : item.buyer.nickname}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 买家的核销码：只在「待面交」时展示 -->
+    <view wx:if="{{role === 'buyer' && item.status === 1 && item.verifyCode}}" class="code-box">
+      <view class="code-label">面交时把这 6 位码出示给卖家</view>
+      <view class="code-value" data-code="{{item.verifyCode}}" bindtap="copyCode">{{item.verifyCode}}</view>
+      <view class="muted code-tip">点数字复制</view>
+    </view>
+
+    <view wx:if="{{item.remark}}" class="muted remark">留言：{{item.remark}}</view>
+    <view wx:if="{{item.cancelReason}}" class="muted remark">原因：{{item.cancelReason}}</view>
+
+    <view class="order-actions">
+      <view wx:if="{{role === 'seller' && item.status === 0}}" class="btn-mini primary" data-id="{{item.id}}" bindtap="confirm">确认接单</view>
+      <view wx:if="{{role === 'seller' && item.status === 1}}" class="btn-mini primary" data-id="{{item.id}}" bindtap="verify">核销完成</view>
+      <view wx:if="{{item.status === 2 && !item.reviewed}}" class="btn-mini primary" data-index="{{index}}" bindtap="review">去评价</view>
+      <view wx:if="{{item.status === 2 && item.reviewed}}" class="btn-mini ghost" data-index="{{index}}" bindtap="review">已评价</view>
+      <view wx:if="{{item.canCancel}}" class="btn-mini ghost" data-id="{{item.id}}" bindtap="cancel">取消订单</view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loadmore">加载中…</view>
+  <view wx:elif="{{!hasMore && list.length > 0}}" class="loadmore">没有更多了</view>
+</view>

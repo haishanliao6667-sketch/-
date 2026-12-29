@@ -1,0 +1,140 @@
+.profile {
+  padding-bottom: 20rpx;
+}
+
+.profile-body {
+  margin-left: 20rpx;
+}
+
+.nick {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-right: 12rpx;
+}
+
+.signature {
+  margin-top: 8rpx;
+  color: #5c6370;
+  font-size: 24rpx;
+}
+
+.stats {
+  display: flex;
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f2f3f5;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2b2f36;
+}
+
+.stat-label {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #8a9099;
+}
+
+.actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.act {
+  flex: 1;
+  text-align: center;
+  line-height: 2.4;
+  font-size: 26rpx;
+  border-radius: 10rpx;
+  border: 1rpx solid #dfe3ea;
+  color: #5c6370;
+  background: #fff;
+}
+
+.act.primary {
+  background: #2f6bff;
+  border-color: #2f6bff;
+  color: #fff;
+}
+
+.act.danger {
+  color: #e64340;
+  border-color: #f3c4c2;
+}
+
+.act.disabled {
+  color: #a8adb7;
+  background: #f7f8fa;
+}
+
+.relation-tip {
+  margin-top: 14rpx;
+}
+
+.mutual-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-top: 16rpx;
+}
+
+.mutual-item {
+  width: 100rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mutual-nick {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: #5c6370;
+  max-width: 100rpx;
+}
+
+.empty-line {
+  padding: 20rpx 0;
+}
+
+.review-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f4f5f7;
+}
+
+.review-item:last-child {
+  border-bottom: none;
+}
+
+.review-from {
+  margin: 0 10rpx 0 12rpx;
+  font-size: 26rpx;
+  color: #2b2f36;
+}
+
+.review-score {
+  margin-right: 12rpx;
+  font-size: 24rpx;
+  color: #f5a623;
+}
+
+.review-content {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #3a3f47;
+  line-height: 1.6;
+}
+
+.review-item-title {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+}

@@ -1,0 +1,54 @@
+<view class="search-bar">
+  <input
+    class="search-input"
+    placeholder="搜动态、商品、同学"
+    value="{{keyword}}"
+    focus
+    bindinput="onKeywordInput"
+    bindconfirm="doSearch"
+    confirm-type="search"
+  />
+  <view class="search-btn" bindtap="doSearch">{{searching ? '搜索中' : '搜索'}}</view>
+</view>
+
+<view class="type-bar">
+  <view
+    wx:for="{{types}}"
+    wx:key="key"
+    class="type-item {{type === item.key ? 'active' : ''}}"
+    data-type="{{item.key}}"
+    bindtap="pickType"
+  >
+    {{item.label}}
+    <text wx:if="{{item.key === 'post' && postCount > 0}}" class="count">{{postCount}}</text>
+    <text wx:if="{{item.key === 'item' && itemCount > 0}}" class="count">{{itemCount}}</text>
+    <text wx:if="{{item.key === 'user' && userCount > 0}}" class="count">{{userCount}}</text>
+  </view>
+</view>
+
+<view class="container">
+  <view wx:if="{{searched && hits.length === 0}}" class="empty">没有找到「{{keyword}}」相关的内容</view>
+
+  <view
+    wx:for="{{hits}}"
+    wx:key="type-id"
+    class="card hit"
+    data-index="{{index}}"
+    bindtap="openHit"
+  >
+    <view class="row">
+      <image wx:if="{{item.cover}}" class="hit-cover" src="{{item.cover}}" mode="aspectFill" />
+      <view wx:else class="hit-cover hit-cover-placeholder">{{item.typeText}}</view>
+      <view class="grow hit-body">
+        <view class="row">
+          <text class="tag">{{item.typeText}}</text>
+          <text class="hit-title ellipsis">{{item.title}}</text>
+        </view>
+        <view class="hit-summary ellipsis-2">{{item.summary}}</view>
+        <view class="muted hit-extra">{{item.extra}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{searched && hits.length > 0}}" class="muted foot">共 {{total}} 条结果</view>
+</view>

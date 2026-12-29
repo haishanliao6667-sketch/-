@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>校园集市 · 管理后台</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f4f6f9; color: #1f2329; font-size: 14px;
+    }
+    button { font-family: inherit; cursor: pointer; border: none; border-radius: 6px; font-size: 13px; }
+    input, select, textarea {
+      font-family: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid #dcdfe6;
+      border-radius: 6px; outline: none; background: #fff; color: #1f2329;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #1f6feb; }
+
+    /* 登录 */
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1f6feb 0%, #0b3d91 100%); }
+    .login-card { width: 360px; background: #fff; border-radius: 12px; padding: 32px; box-shadow: 0 20px 50px rgba(0,0,0,.2); }
+    .login-title { font-size: 22px; font-weight: 700; text-align: center; }
+    .login-sub { text-align: center; color: #8a8f99; font-size: 12px; margin: 8px 0 24px; }
+    .login-card input { width: 100%; margin-bottom: 12px; padding: 11px 12px; }
+    .login-btn { width: 100%; padding: 12px; background: #1f6feb; color: #fff; font-size: 15px; margin-top: 4px; }
+    .login-btn:hover { background: #1a5fd0; }
+    .login-err { color: #f5484a; font-size: 12px; text-align: center; margin-top: 10px; min-height: 16px; }
+
+    /* 布局 */
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 200px; background: #1d2129; color: #c9cdd4; display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; }
+    .brand { padding: 20px; font-size: 16px; font-weight: 700; color: #fff; border-bottom: 1px solid #2b3038; }
+    .brand small { display: block; font-size: 11px; color: #6b7280; font-weight: 400; margin-top: 4px; }
+    .nav { flex: 1; padding: 10px 0; }
+    .nav-item { padding: 11px 20px; cursor: pointer; font-size: 13.5px; display: flex; justify-content: space-between; }
+    .nav-item:hover { background: #252a33; color: #fff; }
+    .nav-item.active { background: #1f6feb; color: #fff; }
+    .nav-badge { background: #f5484a; color: #fff; border-radius: 10px; padding: 0 6px; font-size: 11px; line-height: 16px; }
+    .sidebar-foot { padding: 14px 20px; border-top: 1px solid #2b3038; font-size: 12px; }
+    .logout { color: #f5484a; cursor: pointer; }
+
+    .main { flex: 1; margin-left: 200px; padding: 22px 26px 40px; }
+    .page-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .page-title { font-size: 19px; font-weight: 600; }
+    .page-tip { color: #8a8f99; font-size: 12px; margin-top: 4px; }
+
+    /* 卡片 */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+    .stat-card { background: #fff; border-radius: 10px; padding: 16px 18px; border: 1px solid #eceff3; }
+    .stat-label { color: #8a8f99; font-size: 12px; }
+    .stat-value { font-size: 26px; font-weight: 700; margin-top: 6px; }
+    .stat-value.blue { color: #1f6feb; }
+    .stat-value.red { color: #f5484a; }
+    .stat-value.green { color: #27a644; }
+
+    /* 表格 */
+    .panel { background: #fff; border-radius: 10px; border: 1px solid #eceff3; overflow: hidden; }
+    .panel-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #f0f2f5; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid #f4f5f7; font-size: 13px; vertical-align: middle; }
+    th { background: #fafbfc; color: #5c6370; font-weight: 600; font-size: 12.5px; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fafbfc; }
+    .empty-row { text-align: center; color: #a8adb7; padding: 40px 0; }
+
+    .tag { display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: 11.5px; background: #eef3fd; color: #1f6feb; }
+    .tag.gray { background: #f2f3f5; color: #8a8f99; }
+    .tag.red { background: #fdeeee; color: #f5484a; }
+    .tag.green { background: #eaf7ee; color: #27a644; }
+    .tag.orange { background: #fff4e5; color: #c07b00; }
+
+    .btn { padding: 6px 12px; }
+    .btn.primary { background: #1f6feb; color: #fff; }
+    .btn.primary:hover { background: #1a5fd0; }
+    .btn.ghost { background: #fff; border: 1px solid #dcdfe6; color: #5c6370; }
+    .btn.ghost:hover { border-color: #1f6feb; color: #1f6feb; }
+    .btn.danger { background: #fdeeee; color: #f5484a; }
+    .btn.danger:hover { background: #fbdcdc; }
+    .btn + .btn { margin-left: 6px; }
+    .btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+    .pager { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 12px 16px; color: #8a8f99; font-size: 12px; }
+    .muted { color: #8a8f99; font-size: 12px; }
+    .cell-strong { font-weight: 600; }
+    .cell-wrap { max-width: 380px; }
+    .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* 弹窗 */
+    .mask { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; z-index: 99; }
+    .modal { width: 420px; background: #fff; border-radius: 10px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+    .modal-title { font-size: 16px; font-weight: 600; margin-bottom: 14px; }
+    .modal-field { margin-bottom: 12px; }
+    .modal-field label { display: block; font-size: 12.5px; color: #5c6370; margin-bottom: 6px; }
+    .modal-field input, .modal-field textarea, .modal-field select { width: 100%; }
+    .modal-field textarea { min-height: 76px; resize: vertical; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
+    .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #1d2129; color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 13px; z-index: 200; }
+    .toast.err { background: #f5484a; }
+  </style>
+</head>
+<body>
+<div id="app">
+  <!-- 登录 -->
+  <div v-if="!token" class="login-wrap">
+    <div class="login-card">
+      <div class="login-title">校园集市 · 管理后台</div>
+      <div class="login-sub">仅管理员 / 版主 / 客服可登录</div>
+      <input v-model="loginForm.account" placeholder="手机号或昵称" @keyup.enter="login" />
+      <input v-model="loginForm.password" type="password" placeholder="密码" @keyup.enter="login" />
+      <button class="login-btn" :disabled="logging" @click="login">{{ logging ? '登录中…' : '登 录' }}</button>
+      <div class="login-err">{{ loginError }}</div>
+      <div class="muted" style="text-align:center;margin-top:14px">请使用已授权的管理员账号登录</div>
+    </div>
+  </div>
+
+  <!-- 主体 -->
+  <div v-else class="layout">
+    <aside class="sidebar">
+      <div class="brand">校园集市<small>管理后台</small></div>
+      <nav class="nav">
+        <div
+          v-for="item in navItems"
+          :key="item.key"
+          class="nav-item"
+          :class="{ active: tab === item.key }"
+          @click="switchTab(item.key)"
+        >
+          <span>{{ item.label }}</span>
+          <span v-if="item.key === 'verifications' && stats.pendingVerifications > 0" class="nav-badge">{{ stats.pendingVerifications }}</span>
+          <span v-else-if="item.key === 'reports' && stats.pendingReports > 0" class="nav-badge">{{ stats.pendingReports }}</span>
+          <span v-else-if="item.key === 'contents' && stats.pendingAuditContent > 0" class="nav-badge">{{ stats.pendingAuditContent }}</span>
+        </div>
+      </nav>
+      <div class="sidebar-foot">
+        <div>{{ adminName }}</div>
+        <div class="logout" @click="logout">退出登录</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- 看板 -->
+      <section v-if="tab === 'dashboard'">
+        <div class="page-head">
+          <div>
+            <div class="page-title">数据看板</div>
+            <div class="page-tip">实时统计，不做缓存</div>
+          </div>
+          <button class="btn ghost" @click="loadDashboard">刷新</button>
+        </div>
+        <div class="cards">
+          <div class="stat-card"><div class="stat-label">用户总数</div><div class="stat-value blue">{{ stats.userCount }}</div></div>
+          <div class="stat-card"><div class="stat-label">已认证用户</div><div class="stat-value">{{ stats.verifiedUserCount }}</div></div>
+          <div class="stat-card"><div class="stat-label">今日新增</div><div class="stat-value">{{ stats.todayNewUsers }}</div></div>
+          <div class="stat-card"><div class="stat-label">动态总数</div><div class="stat-value">{{ stats.postCount }}</div></div>
+          <div class="stat-card"><div class="stat-label">今日动态</div><div class="stat-value">{{ stats.todayPosts }}</div></div>
+          <div class="stat-card"><div class="stat-label">在售商品</div><div class="stat-value">{{ stats.onSaleItemCount }}</div></div>
+          <div class="stat-card"><div class="stat-label">订单总数</div><div class="stat-value">{{ stats.orderCount }}</div></div>
+          <div class="stat-card"><div class="stat-label">成交率</div><div class="stat-value green">{{ stats.dealRate }}%</div></div>
+          <div class="stat-card"><div class="stat-label">待处理举报</div><div class="stat-value red">{{ stats.pendingReports }}</div></div>
+          <div class="stat-card"><div class="stat-label">待审认证</div><div class="stat-value red">{{ stats.pendingVerifications }}</div></div>
+          <div class="stat-card"><div class="stat-label">待复核内容</div><div class="stat-value red">{{ stats.pendingAuditContent }}</div></div>
+          <div class="stat-card"><div class="stat-label">敏感词条</div><div class="stat-value">{{ stats.sensitiveWordCount }}</div></div>
+          <div class="stat-card"><div class="stat-label">私信总数</div><div class="stat-value">{{ stats.messageCount }}</div></div>
+          <div class="stat-card"><div class="stat-label">好友关系</div><div class="stat-value">{{ stats.friendShipCount }}</div></div>
+        </div>
+      </section>
+
+      <!-- 认证审核 -->
+      <section v-if="tab === 'verifications'">
+        <div class="page-head">
+          <div>
+            <div class="page-title">学号认证审核</div>
+            <div class="page-tip">按提交先后排序；通过后申请人立刻可以发布与交易</div>
+          </div>
+          <button class="btn ghost" @click="loadVerifications">刷新</button>
+        </div>
+        <div class="panel">
+          <table>
+            <thead>
+              <tr><th>用户</th><th>学号</th><th>真实姓名</th><th>院系 / 专业</th><th>提交时间</th><th style="width:180px">操作</th></tr>
+            </thead>
+            <tbody>
+              <tr v-if="verifications.length === 0"><td colspan="6" class="empty-row">没有待审核的认证申请</td></tr>
+              <tr v-for="row in verifications" :key="row.userId">
+                <td class="cell-strong">{{ row.nickname }}</td>
+                <td>{{ row.studentNo }}</td>
+                <td>{{ row.realName }}</td>
+                <td>{{ row.college || '-' }}<span class="muted"> / {{ row.major || '-' }}</span></td>
+                <td class="muted">{{ row.createdAt }}</td>
+                <td>
+                  <button class="btn primary" @click="approveVerify(row)">通过</button>
+                  <button class="btn danger" @click="openRejectVerify(row)">驳回</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pager">
+            <span>共 {{ vPage.total }} 条</span>
+            <button class="btn ghost" :disabled="vPage.page <= 1" @click="pageOf('v', -1)">上一页</button>
+            <span>{{ vPage.page }}</span>
+            <button class="btn ghost" :disabled="vPage.page * vPage.size >= vPage.total" @click="pageOf('v', 1)">下一页</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 内容审核 -->
+      <section v-if="tab === 'contents'">
+        <div class="page-head">
+          <div>
+            <div class="page-title">内容审核队列</div>
+            <div class="page-tip">列出待人工复核的复审级内容；先发后审的内容已发布也会进队列，通过后保留，驳回后下架并通知作者</div>
+          </div>
+          <div>
+            <select v-model="contentType" @change="loadContents">
+              <option value="post">动态</option>
+              <option value="item">商品</option>
+            </select>
+            <button class="btn ghost" @click="loadContents">刷新</button>
+          </div>
+        </div>
+        <div class="panel">
+          <table>
+            <thead>
+              <tr><th>标题</th><th>作者</th><th>当前状态</th><th>命中词</th><th>等级</th><th>时间</th><th style="width:180px">操作</th></tr>
+            </thead>
+            <tbody>
+              <tr v-if="contents.length === 0"><td colspan="7" class="empty-row">没有待复核内容</td></tr>
+              <tr v-for="row in contents" :key="row.type + row.id">
+                <td class="cell-wrap">
+                  <div class="cell-strong ellipsis">{{ row.title }}</div>
+                  <div class="muted ellipsis">{{ row.summary }}</div>
+                </td>
+                <td>{{ row.authorName }}</td>
+                <td><span class="tag orange">{{ row.statusText }}</span></td>
+                <td><span class="tag orange">{{ row.auditHits || '无' }}</span></td>
+                <td>{{ row.auditLevelText }}</td>
+                <td class="muted">{{ row.createdAt }}</td>
+                <td>
+                  <button class="btn primary" @click="approveContent(row)">通过</button>
+                  <button class="btn danger" @click="openRejectContent(row)">驳回</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pager">
+            <span>共 {{ cPage.total }} 条</span>
+            <button class="btn ghost" :disabled="cPage.page <= 1" @click="pageOf('c', -1)">上一页</button>
+            <span>{{ cPage.page }}</span>
+            <button class="btn ghost" :disabled="cPage.page * cPage.size >= cPage.total" @click="pageOf('c', 1)">下一页</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 举报处理 -->
+      <section v-if="tab === 'reports'">
+        <div class="page-head">
+          <div>
+            <div class="page-title">举报处理</div>
+            <div class="page-tip">处置结果会推送给举报人；下架只对动态/评论/商品有效</div>
+          </div>
+          <div>
+            <select v-model="reportStatus" @change="loadReports">
+              <option :value="0">待处理</option>
+              <option :value="1">已处理</option>
+              <option :value="2">已驳回</option>
+              <option :value="-1">全部</option>
+            </select>
+            <button class="btn ghost" @click="loadReports">刷新</button>
+          </div>
+        </div>
+        <div class="panel">
+          <table>
+            <thead>
+              <tr><th>对象</th><th>理由</th><th>举报人</th><th>状态</th><th>时间</th><th style="width:250px">操作</th></tr>
+            </thead>
+            <tbody>
+              <tr v-if="reports.length === 0"><td colspan="6" class="empty-row">没有举报</td></tr>
+              <tr v-for="row in reports" :key="row.id">
+                <td class="cell-wrap">
+                  <div><span class="tag gray">{{ row.targetTypeText }}</span> <span class="cell-strong ellipsis">{{ row.targetSummary }}</span></div>
+                  <div class="muted">{{ row.reasonText || '' }}</div>
+                </td>
+                <td>{{ row.reasonText }}</td>
+                <td>{{ row.reporter ? row.reporter.nickname : '-' }}</td>
+                <td>
+                  <span class="tag" :class="row.status === 0 ? 'red' : (row.status === 1 ? 'green' : 'gray')">{{ row.statusText }}</span>
+                  <div class="muted" v-if="row.handleAction">{{ row.handleAction }}</div>
+                </td>
+                <td class="muted">{{ row.createdAt }}</td>
+                <td>
+                  <template v-if="row.status === 0">
+                    <button class="btn ghost" @click="handleReport(row, 'IGNORE')">驳回举报</button>
+                    <button class="btn primary" @click="handleReport(row, 'OFFLINE')">下架内容</button>
+                    <button class="btn danger" @click="handleReport(row, 'MUTE')">禁言作者</button>
+                  </template>
+                  <span v-else class="muted">—</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pager">
+            <span>共 {{ rPage.total }} 条</span>
+            <button class="btn ghost" :disabled="rPage.page <= 1" @click="pageOf('r', -1)">上一页</button>
+            <span>{{ rPage.page }}</span>
+            <button class="btn ghost" :disabled="rPage.page * rPage.size >= rPage.total" @click="pageOf('r', 1)">下一页</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 用户管理 -->
+      <section v-if="tab === 'users'">
+        <div class="page-head">
+          <div>
+            <div class="page-title">用户管理</div>
+            <div class="page-tip">可按昵称 / 手机号 / 学号 / 真实姓名搜索</div>
+          </div>
+          <div>
+            <input v-model="userKeyword" placeholder="搜索用户" style="width:200px" @keyup.enter="loadUsers" />
+            <button class="btn ghost" @click="loadUsers">搜索</button>
+          </div>
+        </div>
+        <div class="panel">
+          <table>
+            <thead>
+              <tr><th>用户</th><th>手机号</th><th>认证</th><th>状态</th><th>信用分</th><th>成交</th><th style="width:200px">操作</th></tr>
+            </thead>
+            <tbody>
+              <tr v-if="users.length === 0"><td colspan="7" class="empty-row">没有匹配的用户</td></tr>
+              <tr v-for="row in users" :key="row.id">
+                <td>
+                  <div class="cell-strong">{{ row.nickname }}</div>
+                  <div class="muted">{{ row.college || '-' }}</div>
+                </td>
+                <td>{{ row.phoneMasked || '-' }}</td>
+                <td>
+                  <span class="tag" :class="row.verifyStatus === 2 ? 'green' : 'gray'">
+                    {{ row.verifyStatus === 2 ? '已认证' : (row.verifyStatus === 1 ? '待审' : (row.verifyStatus === 3 ? '已驳回' : '未认证')) }}
+                  </span>
+                </td>
+                <td>
+                  <span class="tag" :class="row.status === 0 ? 'green' : 'red'">{{ row.statusText }}</span>
+                  <div class="muted" v-if="row.banUntil">到 {{ row.banUntil }}</div>
+                </td>
+                <td>{{ row.creditScore }}</td>
+                <td>{{ row.dealCount }}</td>
+                <td>
+                  <button class="btn ghost" @click="openSanction(row, 'MUTE')">禁言</button>
+                  <button class="btn danger" @click="openSanction(row, 'BAN')">封禁</button>
+                  <button class="btn ghost" v-if="row.status !== 0" @click="unban(row)">解除</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pager">
+            <span>共 {{ uPage.total }} 条</span>
+            <button class="btn ghost" :disabled="uPage.page <= 1" @click="pageOf('u', -1)">上一页</button>
+            <span>{{ uPage.page }}</span>
+            <button class="btn ghost" :disabled="uPage.page * uPage.size >= uPage.total" @click="pageOf('u', 1)">下一页</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 审计日志 -->
+      <section v-if="tab === 'audit'">
+        <div class="page-head">
+          <div>
+            <div class="page-title">操作审计日志</div>
+            <div class="page-tip">所有管理操作留痕，可按动作过滤</div>
+          </div>
+          <div>
+            <input v-model="auditAction" placeholder="如 REPORT_HANDLE" style="width:180px" @keyup.enter="loadAudit" />
+            <button class="btn ghost" @click="loadAudit">查询</button>
+          </div>
+        </div>
+        <div class="panel">
+          <table>
+            <thead><tr><th>时间</th><th>管理员</th><th>动作</th><th>对象</th><th>详情</th></tr></thead>
+            <tbody>
+              <tr v-if="auditLogs.length === 0"><td colspan="5" class="empty-row">没有日志</td></tr>
+              <tr v-for="row in auditLogs" :key="row.id">
+                <td class="muted">{{ row.createdAt }}</td>
+                <td>{{ row.adminName }}</td>
+                <td><span class="tag">{{ row.action }}</span></td>
+                <td class="muted">{{ row.targetType }} #{{ row.targetId }}</td>
+                <td class="cell-wrap ellipsis">{{ row.detail }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pager">
+            <span>共 {{ aPage.total }} 条</span>
+            <button class="btn ghost" :disabled="aPage.page <= 1" @click="pageOf('a', -1)">上一页</button>
+            <span>{{ aPage.page }}</span>
+            <button class="btn ghost" :disabled="aPage.page * aPage.size >= aPage.total" @click="pageOf('a', 1)">下一页</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 通用弹窗 -->
+  <div v-if="modal.show" class="mask" @click.self="modal.show = false">
+    <div class="modal">
+      <div class="modal-title">{{ modal.title }}</div>
+      <div v-if="modal.target" class="muted" style="margin-bottom:12px">{{ modal.target }}</div>
+      <div v-if="modal.showDays" class="modal-field">
+        <label>时长（天）</label>
+        <input v-model.number="modal.days" type="number" min="1" max="365" />
+      </div>
+      <div class="modal-field" v-if="modal.showNote">
+        <label>{{ modal.noteLabel }}</label>
+        <textarea v-model="modal.note" :placeholder="modal.notePlaceholder"></textarea>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost" @click="modal.show = false">取消</button>
+        <button class="btn primary" :disabled="modal.busy" @click="confirmModal">{{ modal.busy ? '处理中…' : '确定' }}</button>
+      </div>
+    </div>
+  </div>
+
+  <div v-if="toast.show" class="toast" :class="{ err: toast.err }">{{ toast.text }}</div>
+</div>
+
+<script src="./vendor/vue.global.prod.js"></script>
+<script>
+const { createApp } = Vue;
+const TOKEN_KEY = 'campus_admin_token';
+const NAME_KEY = 'campus_admin_name';
+const API = '/api/v1';
+
+createApp({
+  data() {
+    return {
+      token: localStorage.getItem(TOKEN_KEY) || '',
+      adminName: localStorage.getItem(NAME_KEY) || '管理员',
+      loginForm: { account: '', password: '' },
+      loginError: '',
+      logging: false,
+      tab: 'dashboard',
+      navItems: [
+        { key: 'dashboard', label: '数据看板' },
+        { key: 'verifications', label: '认证审核' },
+        { key: 'contents', label: '内容审核' },
+        { key: 'reports', label: '举报处理' },
+        { key: 'users', label: '用户管理' },
+        { key: 'audit', label: '审计日志' },
+      ],
+      stats: {},
+      verifications: [],
+      vPage: { page: 1, size: 10, total: 0 },
+      contents: [],
+      contentType: 'post',
+      cPage: { page: 1, size: 10, total: 0 },
+      reports: [],
+      reportStatus: 0,
+      rPage: { page: 1, size: 10, total: 0 },
+      users: [],
+      userKeyword: '',
+      uPage: { page: 1, size: 10, total: 0 },
+      auditLogs: [],
+      auditAction: '',
+      aPage: { page: 1, size: 15, total: 0 },
+      modal: { show: false, title: '', target: '', showDays: false, days: 7, showNote: true, noteLabel: '备注', notePlaceholder: '', note: '', busy: false, onConfirm: null },
+      toast: { show: false, text: '', err: false },
+    };
+  },
+
+  mounted() {
+    if (this.token) {
+      this.boot();
+    }
+  },
+
+  methods: {
+    /* ---------------- 基础 ---------------- */
+    async request(method, path, body) {
+      const headers = { 'Content-Type': 'application/json; charset=utf-8' };
+      if (this.token) {
+        headers.Authorization = 'Bearer ' + this.token;
+      }
+      const res = await fetch(API + path, {
+        method,
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
+      let payload = {};
+      try {
+        payload = await res.json();
+      } catch (e) {
+        payload = { code: -1, message: '响应不是 JSON' };
+      }
+      if (res.status === 401 || payload.code === 10002) {
+        this.logout(true);
+        throw new Error('登录已过期');
+      }
+      if (payload.code !== 0) {
+        throw new Error(payload.message || '请求失败');
+      }
+      return payload.data;
+    },
+
+    showToast(text, err) {
+      this.toast = { show: true, text, err: Boolean(err) };
+      clearTimeout(this._toastTimer);
+      this._toastTimer = setTimeout(() => (this.toast.show = false), 2200);
+    },
+
+    async login() {
+      if (!this.loginForm.account || !this.loginForm.password) {
+        this.loginError = '账号和密码都要填';
+        return;
+      }
+      this.logging = true;
+      this.loginError = '';
+      try {
+        const data = await this.request('POST', '/auth/login', {
+          account: this.loginForm.account.trim(),
+          password: this.loginForm.password,
+        });
+        this.token = data.token;
+        this.adminName = data.user.nickname;
+        localStorage.setItem(TOKEN_KEY, data.token);
+        localStorage.setItem(NAME_KEY, data.user.nickname);
+        this.boot();
+      } catch (e) {
+        this.loginError = e.message;
+      } finally {
+        this.logging = false;
+      }
+    },
+
+    logout(silent) {
+      this.token = '';
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(NAME_KEY);
+      if (!silent) {
+        this.showToast('已退出');
+      }
+    },
+
+    boot() {
+      this.loadDashboard();
+      this.loadVerifications();
+    },
+
+    switchTab(key) {
+      this.tab = key;
+      if (key === 'dashboard') this.loadDashboard();
+      if (key === 'verifications') this.loadVerifications();
+      if (key === 'contents') this.loadContents();
+      if (key === 'reports') this.loadReports();
+      if (key === 'users') this.loadUsers();
+      if (key === 'audit') this.loadAudit();
+    },
+
+    pageOf(which, delta) {
+      if (which === 'v') { this.vPage.page += delta; this.loadVerifications(); }
+      if (which === 'c') { this.cPage.page += delta; this.loadContents(); }
+      if (which === 'r') { this.rPage.page += delta; this.loadReports(); }
+      if (which === 'u') { this.uPage.page += delta; this.loadUsers(); }
+      if (which === 'a') { this.aPage.page += delta; this.loadAudit(); }
+    },
+
+    /* ---------------- 各页数据 ---------------- */
+    async loadDashboard() {
+      try {
+        this.stats = await this.request('GET', '/admin/dashboard');
+      } catch (e) {
+        this.showToast(e.message, true);
+      }
+    },
+
+    async loadVerifications() {
+      try {
+        const data = await this.request('GET', `/admin/verifications?page=${this.vPage.page}&size=${this.vPage.size}`);
+        this.verifications = data.records || [];
+        this.vPage.total = data.total || 0;
+      } catch (e) {
+        this.showToast(e.message, true);
+      }
+    },
+
+    async loadContents() {
+      try {
+        const data = await this.request('GET', `/admin/contents?type=${this.contentType}&page=${this.cPage.page}&size=${this.cPage.size}`);
+        this.contents = data.records || [];
+        this.cPage.total = data.total || 0;
+      } catch (e) {
+        this.showToast(e.message, true);
+      }
+    },
+
+    async loadReports() {
+      try {
+        const status = this.reportStatus === -1 ? '' : `&status=${this.reportStatus}`;
+        const data = await this.request('GET', `/admin/reports?page=${this.rPage.page}&size=${this.rPage.size}${status}`);
+        this.reports = data.records || [];
+        this.rPage.total = data.total || 0;
+      } catch (e) {
+        this.showToast(e.message, true);
+      }
+    },
+
+    async loadUsers() {
+      try {
+        const kw = this.userKeyword ? `&keyword=${encodeURIComponent(this.userKeyword)}` : '';
+        const data = await this.request('GET', `/admin/users?page=${this.uPage.page}&size=${this.uPage.size}${kw}`);
+        this.users = data.records || [];
+        this.uPage.total = data.total || 0;
+      } catch (e) {
+        this.showToast(e.message, true);
+      }
+    },
+
+    async loadAudit() {
+      try {
+        const action = this.auditAction ? `&action=${encodeURIComponent(this.auditAction)}` : '';
+        const data = await this.request('GET', `/admin/audit-logs?page=${this.aPage.page}&size=${this.aPage.size}${action}`);
+        this.auditLogs = data.records || [];
+        this.aPage.total = data.total || 0;
+      } catch (e) {
+        this.showToast(e.message, true);
+      }
+    },
+
+    /* ---------------- 动作 ---------------- */
+    openModal(config) {
+      const base = {
+        show: true, title: '', target: '', showDays: false, days: 7,
+        showNote: true, noteLabel: '备注', notePlaceholder: '', note: '', busy: false, onConfirm: null,
+      };
+      this.modal = Object.assign(base, config);
+    },
+
+    async confirmModal() {
+      if (!this.modal.onConfirm) return;
+      this.modal.busy = true;
+      try {
+        await this.modal.onConfirm();
+        this.modal.show = false;
+      } catch (e) {
+        this.showToast(e.message, true);
+      } finally {
+        this.modal.busy = false;
+      }
+    },
+
+    approveVerify(row) {
+      this.openModal({
+        title: '通过认证',
+        target: `${row.nickname}（${row.studentNo} · ${row.realName}）`,
+        showNote: true,
+        noteLabel: '备注（可不填）',
+        notePlaceholder: '信息核对无误',
+        onConfirm: async () => {
+          await this.request('POST', `/admin/verifications/${row.userId}/approve`, { remark: this.modal.note || null });
+          this.showToast('已通过');
+          this.loadVerifications();
+          this.loadDashboard();
+        },
+      });
+    },
+
+    openRejectVerify(row) {
+      this.openModal({
+        title: '驳回认证',
+        target: `${row.nickname}（${row.studentNo}）`,
+        showNote: true,
+        noteLabel: '驳回原因（必填，会下发给申请人）',
+        notePlaceholder: '学号与姓名不匹配，请上传学生证照片',
+        onConfirm: async () => {
+          if (!this.modal.note.trim()) {
+            throw new Error('驳回必须填写原因');
+          }
+          await this.request('POST', `/admin/verifications/${row.userId}/reject`, { remark: this.modal.note.trim() });
+          this.showToast('已驳回');
+          this.loadVerifications();
+          this.loadDashboard();
+        },
+      });
+    },
+
+    async approveContent(row) {
+      try {
+        await this.request('POST', `/admin/contents/${row.type}/${row.id}/approve`);
+        this.showToast('已通过');
+        this.loadContents();
+        this.loadDashboard();
+      } catch (e) {
+        this.showToast(e.message, true);
+      }
+    },
+
+    openRejectContent(row) {
+      this.openModal({
+        title: '驳回内容',
+        target: row.title,
+        showNote: true,
+        noteLabel: '驳回原因（会通知作者）',
+        notePlaceholder: '内容含诱导转账表述',
+        onConfirm: async () => {
+          await this.request('POST', `/admin/contents/${row.type}/${row.id}/reject`, { remark: this.modal.note || null });
+          this.showToast('已驳回');
+          this.loadContents();
+          this.loadDashboard();
+        },
+      });
+    },
+
+    handleReport(row, action) {
+      const titles = { IGNORE: '驳回举报', OFFLINE: '下架被举报内容', MUTE: '禁言被举报作者' };
+      this.openModal({
+        title: titles[action],
+        target: `${row.targetTypeText}：${row.targetSummary || ''}`,
+        showDays: action === 'MUTE',
+        days: 7,
+        showNote: true,
+        noteLabel: '处理说明（会反馈给举报人）',
+        notePlaceholder: '已核实并处置',
+        onConfirm: async () => {
+          await this.request('POST', `/admin/reports/${row.id}/handle`, {
+            action,
+            days: this.modal.days,
+            note: this.modal.note || null,
+          });
+          this.showToast('已处置');
+          this.loadReports();
+          this.loadDashboard();
+        },
+      });
+    },
+
+    openSanction(row, action) {
+      this.openModal({
+        title: action === 'MUTE' ? '禁言用户' : '封禁用户',
+        target: row.nickname,
+        showDays: true,
+        days: 7,
+        showNote: true,
+        noteLabel: '原因（会通知本人）',
+        notePlaceholder: '违反社区规范',
+        onConfirm: async () => {
+          await this.request('POST', `/admin/users/${row.id}/sanction`, {
+            action,
+            days: this.modal.days,
+            reason: this.modal.note || null,
+          });
+          this.showToast('已执行');
+          this.loadUsers();
+        },
+      });
+    },
+
+    async unban(row) {
+      try {
+        await this.request('POST', `/admin/users/${row.id}/sanction`, { action: 'UNBAN' });
+        this.showToast('已解除');
+        this.loadUsers();
+      } catch (e) {
+        this.showToast(e.message, true);
+      }
+    },
+  },
+}).mount('#app');
+</script>
+</body>
+</html>

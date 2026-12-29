@@ -1,0 +1,109 @@
+<view wx:if="{{loading}}" class="empty">加载中…</view>
+
+<block wx:elif="{{item}}">
+  <!-- 图片 -->
+  <swiper wx:if="{{item.images.length > 0}}" class="gallery" indicator-dots circular>
+    <swiper-item wx:for="{{item.images}}" wx:key="*this">
+      <image
+        class="gallery-img"
+        src="{{item}}"
+        mode="aspectFill"
+        data-url="{{item}}"
+        data-index="{{index}}"
+        bindtap="previewImage"
+        binderror="onGalleryError"
+      />
+    </swiper-item>
+  </swiper>
+  <view wx:else class="gallery gallery-placeholder">{{item.categoryName}}</view>
+
+  <view class="container">
+    <!-- 价格与标题 -->
+    <view class="card">
+      <view class="row-between">
+        <view class="row">
+          <text class="price-lg">¥{{item.priceText}}</text>
+          <text wx:if="{{item.negotiable}}" class="tag tag-red negotiable">可议价</text>
+          <text wx:if="{{item.originalPriceText}}" class="muted origin">原价 ¥{{item.originalPriceText}}</text>
+        </view>
+        <text class="tag {{item.status === 1 ? 'tag-green' : 'tag-gray'}}">{{item.statusText}}</text>
+      </view>
+      <view class="title">{{item.title}}</view>
+      <view class="row meta">
+        <text class="tag tag-gray">{{item.conditionText}}</text>
+        <text class="tag tag-gray">{{item.tradeModeText}}</text>
+        <text wx:if="{{item.courseCode}}" class="tag tag-gray">课程号 {{item.courseCode}}</text>
+      </view>
+      <view class="muted foot">
+        {{item.timeText}} · {{item.viewCount}} 浏览 · {{item.wantCount}} 人想要
+        <text wx:if="{{item.building}}"> · {{item.building}}</text>
+      </view>
+    </view>
+
+    <!-- 防诈骗提示 -->
+    <view wx:if="{{item.riskTip}}" class="card risk">
+      <view class="risk-title">⚠ 交易风险提示</view>
+      <view class="risk-text">{{item.riskTip}}</view>
+    </view>
+
+    <!-- 卖家 -->
+    <view class="card">
+      <view class="row-between">
+        <view class="row">
+          <view data-id="{{item.seller.id}}" catchtap="openUser"><avatar src="{{item.sellerAvatar}}" size="{{64}}" /></view>
+          <view class="seller-box">
+            <view class="row">
+              <text class="nickname">{{item.seller.nickname}}</text>
+              <text wx:if="{{item.seller.verifyStatus === 2}}" class="tag tag-green verify">已认证</text>
+            </view>
+            <view class="muted">信用分 {{item.seller.creditScore}}</view>
+          </view>
+        </view>
+        <view wx:if="{{relation}}" class="tag tag-gray">{{relation.statusText}}</view>
+      </view>
+    </view>
+
+    <!-- 描述 -->
+    <view class="card">
+      <view class="row-between">
+        <text class="card-title">商品描述</text>
+        <text class="report-link" bindtap="report">举报</text>
+      </view>
+      <view class="desc">{{item.description}}</view>
+    </view>
+
+    <!-- 同类推荐 -->
+    <view wx:if="{{related.length > 0}}" class="card">
+      <view class="card-title">同类闲置</view>
+      <scroll-view scroll-x class="related-bar">
+        <view
+          wx:for="{{related}}"
+          wx:key="id"
+          class="related-item"
+          data-id="{{item.id}}"
+          bindtap="openItem"
+        >
+          <image wx:if="{{item.cover}}" class="related-img" src="{{item.cover}}" mode="aspectFill" data-index="{{index}}" binderror="onRelatedError" />
+          <view wx:else class="related-img related-placeholder">无图</view>
+          <view class="related-title ellipsis-2">{{item.title}}</view>
+          <text class="price">¥{{item.priceText}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-bar">
+    <view class="bottom-action {{item.wanted ? 'on' : ''}}" bindtap="toggleWant">
+      <text class="bottom-icon">{{item.wanted ? '♥' : '♡'}}</text>
+      <text class="bottom-label">想要</text>
+    </view>
+    <view class="bottom-action" bindtap="chat">
+      <text class="bottom-icon">💬</text>
+      <text class="bottom-label">聊一聊</text>
+    </view>
+    <view class="btn-primary bottom-order {{item.status !== 1 ? 'disabled' : ''}}" bindtap="order">
+      {{item.status === 1 ? (ordering ? '下单中…' : '立即下单') : item.statusText}}
+    </view>
+  </view>
+</block>

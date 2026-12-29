@@ -1,0 +1,13 @@
+<image
+  wx:if="{{realSrc && !failed}}"
+  class="avatar-img"
+  src="{{realSrc}}"
+  mode="aspectFill"
+  style="width:{{size}}rpx;height:{{size}}rpx;border-radius:{{round ? '50%' : '10rpx'}};"
+  binderror="onError"
+/>
+<view
+  wx:else
+  class="avatar-fallback"
+  style="width:{{size}}rpx;height:{{size}}rpx;border-radius:{{round ? '50%' : '10rpx'}};"
+>头像</view>

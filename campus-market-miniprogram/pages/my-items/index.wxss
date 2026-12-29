@@ -1,0 +1,65 @@
+.sold-tip {
+  padding: 0 8rpx 16rpx;
+  font-size: 22rpx;
+}
+
+.item-row {
+  padding: 20rpx;
+}
+
+.thumb {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  background: #f2f3f5;
+  flex-shrink: 0;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a8adb7;
+  font-size: 22rpx;
+}
+
+.item-body {
+  margin-left: 20rpx;
+}
+
+.item-title {
+  font-size: 28rpx;
+  color: #2b2f36;
+  line-height: 1.5;
+  margin-bottom: 12rpx;
+}
+
+.item-actions {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f4f5f7;
+}
+
+.mini-btn {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  line-height: 2;
+  color: #5c6370;
+  border: 1rpx solid #dfe3ea;
+  border-radius: 8rpx;
+}
+
+.mini-btn.danger {
+  color: #e64340;
+  border-color: #f3c4c2;
+}
+
+.loadmore {
+  text-align: center;
+  color: #a8adb7;
+  font-size: 22rpx;
+  padding: 20rpx 0 40rpx;
+}

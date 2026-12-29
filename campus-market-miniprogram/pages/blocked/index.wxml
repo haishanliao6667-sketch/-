@@ -1,0 +1,13 @@
+<view wx:if="{{loading && !loaded}}" class="empty">加载中…</view>
+<view wx:elif="{{loaded && list.length === 0}}" class="empty">黑名单是空的。在对方主页点「拉黑」就会出现在这里</view>
+
+<view wx:else class="container">
+  <view wx:for="{{list}}" wx:key="userId" class="card row">
+    <avatar src="{{item.avatar}}" size="{{80}}" />
+    <view class="grow block-body">
+      <text class="block-nick">{{item.nickname}}</text>
+      <view wx:if="{{item.college}}" class="muted">{{item.college}}</view>
+    </view>
+    <text class="mini-btn" data-id="{{item.userId}}" bindtap="unblock">解除</text>
+  </view>
+</view>

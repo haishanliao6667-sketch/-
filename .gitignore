@@ -1,0 +1,24 @@
+# Java / Maven 构建产物
+target/
+*.class
+*.jar.original
+
+# 微信开发者工具个人本地配置与依赖
+campus-market-miniprogram/project.private.config.json
+campus-market-miniprogram/.idea/
+campus-market-miniprogram/miniprogram_npm/
+node_modules/
+
+# 运行日志、临时文件与本机数据库备份
+*.log
+logs/
+~$*.docx
+~$*.xlsx
+~$*.pptx
+sql/backup/
+.env
+
+# 系统文件
+Thumbs.db
+Desktop.ini
+.DS_Store

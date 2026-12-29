@@ -1,0 +1,161 @@
+.gallery {
+  width: 100%;
+  height: 600rpx;
+  background: #e8edf5;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 600rpx;
+}
+
+.gallery-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a8adb7;
+  font-size: 30rpx;
+}
+
+.negotiable {
+  margin-left: 12rpx;
+}
+
+.origin {
+  margin-left: 12rpx;
+  text-decoration: line-through;
+}
+
+.title {
+  margin-top: 16rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.meta {
+  margin-top: 16rpx;
+  flex-wrap: wrap;
+}
+
+.foot {
+  margin-top: 16rpx;
+}
+
+.risk {
+  background: #fff8ea;
+  border: 1rpx solid #f5d9a8;
+}
+
+.risk-title {
+  color: #c07b00;
+  font-weight: 600;
+  font-size: 26rpx;
+}
+
+.risk-text {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #8a6a2f;
+  line-height: 1.6;
+}
+
+.seller-box {
+  margin-left: 16rpx;
+}
+
+.nickname {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-right: 8rpx;
+}
+
+.verify {
+  transform: scale(0.9);
+  transform-origin: left center;
+}
+
+.desc {
+  font-size: 28rpx;
+  color: #3b4048;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.report-link {
+  font-size: 24rpx;
+  color: #a8adb7;
+}
+
+.related-bar {
+  white-space: nowrap;
+}
+
+.related-item {
+  display: inline-block;
+  width: 200rpx;
+  margin-right: 20rpx;
+  vertical-align: top;
+}
+
+.related-img {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 12rpx;
+  background: #f2f3f5;
+}
+
+.related-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a8adb7;
+  font-size: 22rpx;
+}
+
+.related-title {
+  margin: 10rpx 0 6rpx;
+  font-size: 24rpx;
+  line-height: 1.4;
+  height: 68rpx;
+}
+
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1rpx solid #eef0f3;
+}
+
+.bottom-action {
+  width: 110rpx;
+  text-align: center;
+  color: #5c6370;
+}
+
+.bottom-action.on {
+  color: #f5484a;
+}
+
+.bottom-icon {
+  display: block;
+  font-size: 34rpx;
+}
+
+.bottom-label {
+  font-size: 22rpx;
+}
+
+.bottom-order {
+  flex: 1;
+  margin-left: 16rpx;
+}
+
+.bottom-order.disabled {
+  background: #b9c9ea;
+}

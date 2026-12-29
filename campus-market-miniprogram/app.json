@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/feed/index",
+    "pages/item-list/index",
+    "pages/item-detail/index",
+    "pages/post-detail/index",
+    "pages/publish/index",
+    "pages/messages/index",
+    "pages/chat/index",
+    "pages/orders/index",
+    "pages/friends/index",
+    "pages/notifications/index",
+    "pages/review/index",
+    "pages/verify/index",
+    "pages/search/index",
+    "pages/profile-edit/index",
+    "pages/user-profile/index",
+    "pages/my-reports/index",
+    "pages/my-items/index",
+    "pages/my-posts/index",
+    "pages/blocked/index",
+    "pages/login/index",
+    "pages/me/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1f6feb",
+    "navigationBarTitleText": "校园集市",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f6f8",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#8a8f99",
+    "selectedColor": "#1f6feb",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/feed/index",
+        "text": "社区"
+      },
+      {
+        "pagePath": "pages/item-list/index",
+        "text": "集市"
+      },
+      {
+        "pagePath": "pages/me/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {
+    "avatar": "/components/avatar/index"
+  }
+}

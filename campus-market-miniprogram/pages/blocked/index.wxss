@@ -1,0 +1,16 @@
+.block-body {
+  margin-left: 16rpx;
+}
+
+.block-nick {
+  font-size: 28rpx;
+  color: #2b2f36;
+}
+
+.mini-btn {
+  padding: 6rpx 22rpx;
+  font-size: 24rpx;
+  color: #e64340;
+  border: 1rpx solid #f3c4c2;
+  border-radius: 8rpx;
+}

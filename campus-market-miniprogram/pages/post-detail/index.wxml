@@ -1,0 +1,75 @@
+<view wx:if="{{loading}}" class="empty">加载中…</view>
+
+<block wx:elif="{{post}}">
+  <view class="container">
+    <view class="card">
+      <view class="row">
+        <view data-id="{{post.author.id}}" catchtap="openUser"><avatar src="{{post.authorAvatar}}" size="{{64}}" /></view>
+        <view class="author-box">
+          <view class="row">
+            <text class="nickname">{{post.author.nickname}}</text>
+            <text wx:if="{{post.author.verifyStatus === 2}}" class="tag tag-green">已认证</text>
+          </view>
+          <view class="muted">{{post.timeText}}<text wx:if="{{post.categoryName}}"> · {{post.categoryName}}</text></view>
+        </view>
+      </view>
+
+      <view wx:if="{{post.title}}" class="post-title">{{post.title}}</view>
+      <view class="post-content">{{post.content}}</view>
+
+      <view wx:if="{{post.images.length > 0}}" class="image-grid">
+        <image
+          wx:for="{{post.images}}"
+          wx:key="*this"
+          class="grid-img"
+          src="{{item}}"
+          mode="aspectFill"
+          data-url="{{item}}"
+          data-index="{{index}}"
+          binderror="onImageError"
+          bindtap="previewImage"
+        />
+      </view>
+
+      <view class="action-row">
+        <view class="action {{post.liked ? 'on' : ''}}" bindtap="toggleLike">
+          <text>{{post.liked ? '♥' : '♡'}}</text>
+          <text class="action-num">{{post.likeCount}}</text>
+        </view>
+        <view class="action">
+          <text>💬</text>
+          <text class="action-num">{{post.commentCount}}</text>
+        </view>
+        <view class="action report" bindtap="report">举报</view>
+        <view wx:if="{{isAuthor}}" class="action report danger" bindtap="deletePost">删除</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">评论 {{comments.length}}</view>
+      <view wx:if="{{comments.length === 0}}" class="muted no-comment">还没有评论，来说两句</view>
+      <view wx:for="{{comments}}" wx:key="id" class="comment">
+        <avatar src="{{item.authorAvatar}}" size="{{48}}" />
+        <view class="grow comment-body">
+          <view class="row">
+            <text class="comment-nick">{{item.author.nickname}}</text>
+            <text class="muted">{{item.timeText}}</text>
+          </view>
+          <view class="comment-text">{{item.content}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="comment-bar">
+    <input
+      class="comment-input"
+      placeholder="友善评论，理性交流"
+      value="{{commentText}}"
+      bindinput="onCommentInput"
+      bindconfirm="sendComment"
+      confirm-type="send"
+    />
+    <view class="comment-send" bindtap="sendComment">{{sending ? '发送中' : '发送'}}</view>
+  </view>
+</block>

@@ -1,0 +1,151 @@
+.search-entry {
+  display: flex;
+  align-items: center;
+  margin: 16rpx 24rpx 8rpx;
+  padding: 16rpx 24rpx;
+  background: #f2f3f5;
+  border-radius: 32rpx;
+}
+
+.search-icon {
+  font-size: 26rpx;
+  margin-right: 10rpx;
+}
+
+.search-hint {
+  font-size: 26rpx;
+  color: #a8adb7;
+}
+
+.flow-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  background: #fff;
+  padding: 0 12rpx;
+  border-bottom: 1rpx solid #eef0f3;
+}
+
+.flow-item {
+  flex: 1;
+  text-align: center;
+  padding: 22rpx 0;
+  font-size: 28rpx;
+  color: #5c6370;
+}
+
+.flow-item.active {
+  color: #1f6feb;
+  font-weight: 600;
+  position: relative;
+}
+
+.flow-item.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 6rpx;
+  border-radius: 3rpx;
+  background: #1f6feb;
+}
+
+.author-box {
+  margin-left: 16rpx;
+  overflow: hidden;
+}
+
+.nickname {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-right: 8rpx;
+}
+
+.verify {
+  transform: scale(0.9);
+  transform-origin: left center;
+}
+
+.post-title {
+  margin-top: 20rpx;
+}
+
+.post-content {
+  margin-top: 12rpx;
+  color: #3b4048;
+}
+
+.post-cover-wrap {
+  position: relative;
+  margin-top: 20rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  height: 320rpx;
+  background: #f2f3f5;
+}
+
+.post-cover {
+  width: 100%;
+  height: 320rpx;
+}
+
+.cover-badge {
+  position: absolute;
+  right: 16rpx;
+  bottom: 16rpx;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+}
+
+.cover-failed {
+  height: 320rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a8adb7;
+  font-size: 24rpx;
+}
+
+.action-row {
+  display: flex;
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f4f5f7;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  margin-right: 48rpx;
+  color: #8a8f99;
+  font-size: 26rpx;
+}
+
+.action.on {
+  color: #f5484a;
+}
+
+.action-num {
+  margin-left: 8rpx;
+}
+
+.fab {
+  position: fixed;
+  right: 40rpx;
+  bottom: 60rpx;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: #1f6feb;
+  color: #fff;
+  font-size: 52rpx;
+  line-height: 100rpx;
+  text-align: center;
+  box-shadow: 0 8rpx 24rpx rgba(31, 111, 235, 0.35);
+}

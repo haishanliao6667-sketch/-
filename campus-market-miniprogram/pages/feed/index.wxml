@@ -1,0 +1,63 @@
+<view class="search-entry" bindtap="goSearch">
+  <text class="search-icon">🔍</text>
+  <text class="search-hint">搜索动态、商品、同学</text>
+</view>
+
+<view class="flow-bar">
+  <view
+    wx:for="{{flows}}"
+    wx:key="key"
+    class="flow-item {{flow === item.key ? 'active' : ''}}"
+    data-flow="{{item.key}}"
+    bindtap="switchFlow"
+  >{{item.label}}</view>
+</view>
+
+<view class="container">
+  <view wx:if="{{loaded && list.length === 0}}" class="empty">这里还没有内容，去「集市」看看闲置吧</view>
+
+  <view wx:for="{{list}}" wx:key="id" class="card post" data-id="{{item.id}}" bindtap="openPost">
+    <view class="row">
+      <view data-id="{{item.author.id}}" catchtap="openUser"><avatar src="{{item.authorAvatar}}" size="{{64}}" /></view>
+      <view class="grow author-box">
+        <view class="row">
+          <text class="nickname">{{item.author.nickname}}</text>
+          <text wx:if="{{item.author.verifyStatus === 2}}" class="tag tag-green verify">已认证</text>
+        </view>
+        <view class="muted">{{item.timeText}}<text wx:if="{{item.categoryName}}"> · {{item.categoryName}}</text></view>
+      </view>
+    </view>
+
+    <view wx:if="{{item.title}}" class="card-title post-title">{{item.title}}</view>
+    <view class="card-desc post-content ellipsis-2">{{item.content}}</view>
+
+    <view wx:if="{{item.cover}}" class="post-cover-wrap">
+      <image
+        wx:if="{{!item.coverError}}"
+        class="post-cover"
+        src="{{item.coverLocal || item.cover}}"
+        mode="aspectFill"
+        data-id="{{item.id}}"
+        binderror="onImageError"
+      />
+      <view wx:else class="cover-failed">图片加载失败</view>
+      <view wx:if="{{item.extraImageCount > 0}}" class="cover-badge">+{{item.extraImageCount}}</view>
+    </view>
+
+    <view class="action-row">
+      <view class="action {{item.liked ? 'on' : ''}}" catchtap="toggleLike" data-id="{{item.id}}">
+        <text>{{item.liked ? '♥' : '♡'}}</text>
+        <text class="action-num">{{item.likeText}}</text>
+      </view>
+      <view class="action">
+        <text>💬</text>
+        <text class="action-num">{{item.commentText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loadmore">加载中…</view>
+  <view wx:elif="{{!hasMore && list.length > 0}}" class="loadmore">没有更多了</view>
+</view>
+
+<view class="fab" bindtap="goPublish">＋</view>

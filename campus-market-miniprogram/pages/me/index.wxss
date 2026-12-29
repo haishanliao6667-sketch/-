@@ -1,0 +1,176 @@
+.guest {
+  text-align: center;
+  padding: 60rpx 30rpx;
+}
+
+.guest-title {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.guest-sub {
+  margin: 16rpx 0 40rpx;
+  line-height: 1.7;
+}
+
+.guest-btn {
+  margin: 0 auto;
+  width: 360rpx;
+}
+
+.profile {
+  padding: 30rpx 24rpx 24rpx;
+}
+
+.avatar-lg {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  background: #e8edf5;
+  flex-shrink: 0;
+}
+
+.profile-body {
+  margin-left: 20rpx;
+}
+
+.profile-nick {
+  font-size: 34rpx;
+  font-weight: 600;
+  line-height: 44rpx;
+  margin-right: 12rpx;
+  /* 昵称太长就省略，别把右边的标签挤出屏幕 */
+  max-width: 300rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 名字右方的小标签：和名字同一水平线，不撑着换行 */
+.tag-self {
+  flex-shrink: 0;
+}
+
+.edit-hint {
+  color: #a8adb7;
+  font-size: 24rpx;
+  flex-shrink: 0;
+}
+
+.stat-row {
+  display: flex;
+  margin-top: 30rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #f4f5f7;
+}
+
+.stat {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1f6feb;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #8a8f99;
+  margin-top: 4rpx;
+}
+
+.no-item {
+  padding: 30rpx 0;
+  text-align: center;
+}
+
+.myitem-bar {
+  white-space: nowrap;
+}
+
+.myitem {
+  display: inline-block;
+  width: 220rpx;
+  margin-right: 20rpx;
+  vertical-align: top;
+}
+
+.myitem-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-top: 10rpx;
+}
+
+.mini-btn {
+  flex: 1;
+  min-width: 84rpx;
+  text-align: center;
+  font-size: 22rpx;
+  line-height: 1.9;
+  color: #5c6370;
+  border: 1rpx solid #dfe3ea;
+  border-radius: 8rpx;
+  background: #fff;
+}
+
+.mini-btn.danger {
+  color: #e64340;
+  border-color: #f3c4c2;
+}
+
+.myitem-img {
+  width: 220rpx;
+  height: 220rpx;
+  border-radius: 12rpx;
+  background: #f2f3f5;
+}
+
+.myitem-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a8adb7;
+  font-size: 22rpx;
+}
+
+.myitem-title {
+  margin: 10rpx 0 6rpx;
+  font-size: 24rpx;
+  line-height: 1.4;
+  height: 68rpx;
+}
+
+.menu {
+  padding: 0 24rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #f4f5f7;
+  font-size: 29rpx;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-arrow {
+  color: #c4c8cf;
+  font-size: 34rpx;
+  margin-left: 8rpx;
+}
+
+.logout {
+  margin: 30rpx 0 20rpx;
+}
+
+.version {
+  text-align: center;
+  padding: 20rpx 0 40rpx;
+}

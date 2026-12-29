@@ -1,0 +1,76 @@
+.item-hint {
+  background: #f7f8fa;
+}
+
+.item-hint-title {
+  margin-top: 8rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  margin: 30rpx 0 12rpx;
+}
+
+.star {
+  font-size: 64rpx;
+  color: #d8dbe0;
+  margin: 0 12rpx;
+}
+
+.star.on {
+  color: #f5a623;
+}
+
+.star-text {
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+}
+
+.pick-tag {
+  padding: 10rpx 24rpx;
+  margin: 0 16rpx 16rpx 0;
+  border-radius: 28rpx;
+  background: #f2f3f5;
+  color: #5c6370;
+  font-size: 26rpx;
+}
+
+.pick-tag.active {
+  background: #eef3fd;
+  color: #1f6feb;
+  border: 1rpx solid #c9d8f5;
+}
+
+.content {
+  width: 100%;
+  min-height: 160rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+
+.tip {
+  padding: 10rpx 8rpx 30rpx;
+}
+
+.submit-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1rpx solid #eef0f3;
+}
+
+.submit-bar .disabled {
+  background: #b9c9ea;
+}

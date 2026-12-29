@@ -1,0 +1,42 @@
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 24rpx;
+  background: #fff;
+  border-bottom: 1rpx solid #eef0f3;
+}
+
+.top-btn {
+  color: #1f6feb;
+  font-size: 26rpx;
+}
+
+.noti {
+  position: relative;
+}
+
+.noti.read {
+  opacity: 0.68;
+}
+
+.dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #f5484a;
+  margin-left: 8rpx;
+}
+
+.noti-title {
+  margin-top: 14rpx;
+  font-size: 29rpx;
+  font-weight: 600;
+}
+
+.noti-content {
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: #5c6370;
+  line-height: 1.6;
+}

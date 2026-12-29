@@ -1,0 +1,52 @@
+<view class="container">
+  <view wx:if="{{itemTitle}}" class="card item-hint">
+    <text class="muted">本次交易</text>
+    <view class="item-hint-title ellipsis-2">{{itemTitle}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">这次交易怎么样？</view>
+    <view class="stars">
+      <text
+        wx:for="{{stars}}"
+        wx:key="*this"
+        class="star {{item <= score ? 'on' : ''}}"
+        data-score="{{item}}"
+        bindtap="pickScore"
+      >★</text>
+    </view>
+    <view class="muted star-text">{{score === 5 ? '非常满意' : (score === 4 ? '满意' : (score === 3 ? '一般' : (score === 2 ? '不太满意' : '很差')))}}</view>
+
+    <view class="divider"></view>
+
+    <view class="card-title">贴个标签（可多选）</view>
+    <view class="tag-row">
+      <view
+        wx:for="{{tags}}"
+        wx:key="*this"
+        class="pick-tag {{picked.indexOf(item) >= 0 ? 'active' : ''}}"
+        data-tag="{{item}}"
+        bindtap="toggleTag"
+      >{{item}}</view>
+    </view>
+
+    <view class="divider"></view>
+
+    <textarea
+      class="content"
+      placeholder="说点具体的，帮其他同学参考（可不填）"
+      value="{{content}}"
+      maxlength="255"
+      auto-height
+      bindinput="onContentInput"
+    />
+  </view>
+
+  <view class="muted tip">评价会计入对方的好评率与信用分，请如实填写</view>
+</view>
+
+<view class="submit-bar">
+  <view class="btn-primary {{submitting ? 'disabled' : ''}}" bindtap="submit">
+    {{submitting ? '提交中…' : '提交评价'}}
+  </view>
+</view>

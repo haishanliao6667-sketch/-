@@ -1,0 +1,16 @@
+<view wx:if="{{loading && !loaded}}" class="empty">加载中…</view>
+<view wx:elif="{{loaded && list.length === 0}}" class="empty">你还没有提交过举报</view>
+
+<view wx:else class="container">
+  <view wx:for="{{list}}" wx:key="id" class="card">
+    <view class="row-between">
+      <text class="report-target">{{item.targetTypeText}}<text wx:if="{{item.reasonText}}"> · {{item.reasonText}}</text></text>
+      <text class="tag {{item.status === 0 ? 'tag-gray' : (item.status === 1 ? 'tag-green' : 'tag-red')}}">
+        {{item.statusText}}
+      </text>
+    </view>
+    <view wx:if="{{item.targetSummary}}" class="muted detail">举报内容：{{item.targetSummary}}</view>
+    <view class="muted time">举报于 {{item.timeText}}</view>
+    <view wx:if="{{item.handleNote}}" class="handle-note">处理说明：{{item.handleNote}}</view>
+  </view>
+</view>

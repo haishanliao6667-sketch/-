@@ -1,0 +1,13 @@
+.avatar-img {
+  display: block;
+  background: #e8edf5;
+}
+
+.avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8edf5;
+  color: #a8adb7;
+  font-size: 22rpx;
+}

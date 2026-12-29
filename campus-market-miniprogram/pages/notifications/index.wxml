@@ -1,0 +1,28 @@
+<view class="top-bar">
+  <text class="muted">未读 {{unread}}</text>
+  <text class="top-btn" bindtap="markAllRead">全部已读</text>
+</view>
+
+<view class="container">
+  <view wx:if="{{loaded && list.length === 0}}" class="empty">还没有通知</view>
+
+  <view
+    wx:for="{{list}}"
+    wx:key="id"
+    class="card noti {{item.read ? 'read' : ''}}"
+    data-index="{{index}}"
+    bindtap="openTarget"
+  >
+    <view class="row-between">
+      <view class="row">
+        <text class="tag">{{item.typeText}}</text>
+        <text wx:if="{{!item.read}}" class="dot"></text>
+      </view>
+      <text class="muted">{{item.timeText}}</text>
+    </view>
+    <view class="noti-title">{{item.title}}</view>
+    <view class="noti-content">{{item.content}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loadmore">加载中…</view>
+</view>

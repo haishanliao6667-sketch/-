@@ -1,0 +1,28 @@
+<view wx:if="{{loading && !loaded}}" class="empty">加载中…</view>
+<view wx:elif="{{loaded && list.length === 0}}" class="empty">还没有在售的闲置。已售出的会去「我卖出的」订单里，不在这里显示</view>
+
+<view wx:else class="container">
+  <view wx:if="{{total > 0}}" class="muted sold-tip">共 {{total}} 件（不含已售出；已售出的在「我卖出的」订单里看）</view>
+
+  <view wx:for="{{list}}" wx:key="id" class="card item-row">
+    <view class="row item-main" data-id="{{item.id}}" bindtap="openItem">
+      <image wx:if="{{item.cover}}" class="thumb" src="{{item.cover}}" mode="aspectFill" />
+      <view wx:else class="thumb placeholder">无图</view>
+      <view class="grow item-body">
+        <view class="item-title ellipsis-2">{{item.title}}</view>
+        <view class="row-between">
+          <text class="price">¥{{item.priceText}}</text>
+          <text class="tag tag-gray">{{item.statusText}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="item-actions">
+      <text wx:if="{{item.canOff}}" class="mini-btn" data-id="{{item.id}}" data-title="{{item.title}}" catchtap="offShelf">下架</text>
+      <text wx:if="{{item.canOn}}" class="mini-btn" data-id="{{item.id}}" catchtap="onShelf">重新上架</text>
+      <text wx:if="{{item.canDelete}}" class="mini-btn danger" data-id="{{item.id}}" data-title="{{item.title}}" catchtap="deleteItem">删除</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loadmore">加载中…</view>
+  <view wx:elif="{{!hasMore && list.length > 0}}" class="loadmore">没有更多了</view>
+</view>

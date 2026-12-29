@@ -1,0 +1,69 @@
+.tab-bar {
+  display: flex;
+  background: #fff;
+  border-bottom: 1rpx solid #eef0f3;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #8a8f99;
+}
+
+.tab.active {
+  color: #1f6feb;
+  font-weight: 600;
+  border-bottom: 4rpx solid #1f6feb;
+}
+
+.friend {
+  display: flex;
+  flex-direction: column;
+}
+
+.friend-body {
+  margin-left: 16rpx;
+  overflow: hidden;
+}
+
+.friend-nick {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-right: 8rpx;
+}
+
+.friend-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f4f5f7;
+}
+
+.btn-mini {
+  margin-left: 16rpx;
+  padding: 10rpx 28rpx;
+  border-radius: 28rpx;
+  font-size: 26rpx;
+}
+
+.btn-mini.primary {
+  background: #1f6feb;
+  color: #fff;
+}
+
+.btn-mini.ghost {
+  border: 1rpx solid #d4d8de;
+  color: #5c6370;
+}
+
+.request-msg {
+  margin-top: 16rpx;
+  padding: 16rpx;
+  background: #f7f8fa;
+  border-radius: 10rpx;
+  font-size: 26rpx;
+  color: #3b4048;
+}

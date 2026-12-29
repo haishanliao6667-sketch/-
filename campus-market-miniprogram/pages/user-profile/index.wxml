@@ -1,0 +1,93 @@
+<view wx:if="{{loading}}" class="empty">加载中…</view>
+
+<view wx:else class="container">
+  <!-- 资料卡 -->
+  <view class="card profile">
+    <view class="row">
+      <view bindtap="previewAvatar">
+        <avatar src="{{avatar}}" size="{{128}}" />
+      </view>
+      <view class="grow profile-body">
+        <view class="row">
+          <text class="nick">{{user.nickname}}</text>
+          <text wx:if="{{user.verifyStatus === 2}}" class="tag tag-green">已认证</text>
+          <text wx:else class="tag tag-gray">未认证</text>
+        </view>
+        <view class="muted">
+          {{user.college || '未填写院系'}}<text wx:if="{{user.grade}}"> · {{user.grade}}</text>
+        </view>
+        <view wx:if="{{user.signature}}" class="signature">{{user.signature}}</view>
+      </view>
+    </view>
+
+    <view class="stats">
+      <view class="stat">
+        <text class="stat-num">{{user.creditScore}}</text>
+        <text class="stat-label">信用分</text>
+      </view>
+      <view class="stat">
+        <text class="stat-num">{{user.dealCount}}</text>
+        <text class="stat-label">成交</text>
+      </view>
+      <view class="stat">
+        <text class="stat-num">{{goodRateText}}</text>
+        <text class="stat-label">好评率</text>
+      </view>
+      <view class="stat">
+        <text class="stat-num">{{user.friendCount}}</text>
+        <text class="stat-label">好友</text>
+      </view>
+    </view>
+
+    <view wx:if="{{!isSelf}}" class="actions">
+      <view wx:if="{{!user.blocked}}" class="act primary" bindtap="chat">发消息</view>
+      <view wx:if="{{user.blocked}}" class="act" bindtap="unblock">解除拉黑</view>
+      <view wx:elif="{{relation.friend}}" class="act disabled">已是好友</view>
+      <view wx:elif="{{relation.status === 'pending' || relation.status === 'requested'}}" class="act disabled">已申请</view>
+      <view wx:else class="act" bindtap="addFriend">加好友</view>
+      <view wx:if="{{!user.blocked}}" class="act danger" bindtap="block">拉黑</view>
+    </view>
+    <view wx:if="{{relation && relation.statusText}}" class="muted relation-tip">
+      关系：{{relation.statusText}}<text wx:if="{{relation.remark}}">（备注：{{relation.remark}}）</text>
+    </view>
+  </view>
+
+  <!-- 共同好友 -->
+  <view wx:if="{{mutual.length > 0}}" class="card">
+    <view class="row-between">
+      <text class="card-title">共同好友</text>
+      <text class="muted">{{relation.mutualFriendCount || mutual.length}} 人</text>
+    </view>
+    <view class="mutual-row">
+      <view
+        wx:for="{{mutual}}"
+        wx:key="id"
+        class="mutual-item"
+        data-id="{{item.id}}"
+        bindtap="openUser"
+      >
+        <avatar src="{{item.avatar}}" size="{{80}}" />
+        <text class="mutual-nick ellipsis">{{item.nickname}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 交易评价 -->
+  <view class="card">
+    <view class="row-between">
+      <text class="card-title">交易评价</text>
+      <text class="muted">{{reviews.length}} 条</text>
+    </view>
+    <view wx:if="{{reviews.length === 0}}" class="muted empty-line">还没有收到评价</view>
+    <view wx:for="{{reviews}}" wx:key="id" class="review-item">
+      <view class="row">
+        <avatar src="{{item.fromAvatar}}" size="{{56}}" />
+        <text class="review-from">{{item.fromUser.nickname}}</text>
+        <text class="review-score">{{item.score}} 星</text>
+        <text class="muted">{{item.timeText}}</text>
+      </view>
+      <view class="review-content">{{item.content || '对方没有留下文字评价'}}</view>
+      <view wx:if="{{item.itemTitle}}" class="muted review-item-title">{{item.itemTitle}}</view>
+    </view>
+  </view>
+</view>

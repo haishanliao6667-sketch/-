@@ -1,0 +1,61 @@
+<view class="tab-bar">
+  <view class="tab {{tab === 'friends' ? 'active' : ''}}" data-tab="friends" bindtap="switchTab">
+    我的好友 {{friends.length}}
+  </view>
+  <view class="tab {{tab === 'requests' ? 'active' : ''}}" data-tab="requests" bindtap="switchTab">
+    待处理申请 {{pending > 0 ? '(' + pending + ')' : ''}}
+  </view>
+</view>
+
+<view class="container">
+  <!-- 好友列表 -->
+  <block wx:if="{{tab === 'friends'}}">
+    <view wx:if="{{loaded && friends.length === 0}}" class="empty">还没有好友。去动态或商品详情里点「加好友」</view>
+
+    <view wx:for="{{friends}}" wx:key="userId" class="card friend">
+      <view class="row grow" data-index="{{index}}" bindtap="openChat">
+        <avatar src="{{item.avatar}}" size="{{64}}" />
+        <view class="grow friend-body">
+          <view class="row">
+            <text class="friend-nick">{{item.displayName}}</text>
+            <text wx:if="{{item.verifyStatus === 2}}" class="tag tag-green">已认证</text>
+          </view>
+          <view class="muted">
+            {{item.groupName || '同学'}}
+            <text wx:if="{{item.remark}}"> · 备注 {{item.remark}}</text>
+            · 信用分 {{item.creditScore}}
+          </view>
+        </view>
+      </view>
+      <view class="friend-actions">
+        <view class="btn-mini primary" data-index="{{index}}" bindtap="openChat">发消息</view>
+        <view class="btn-mini ghost" data-index="{{index}}" bindtap="removeFriend">删除</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 好友申请 -->
+  <block wx:else>
+    <view wx:if="{{loaded && requests.length === 0}}" class="empty">没有待处理的申请</view>
+
+    <view wx:for="{{requests}}" wx:key="id" class="card request">
+      <view class="row">
+        <avatar src="{{item.fromAvatar}}" size="{{64}}" />
+        <view class="grow friend-body">
+          <view class="row">
+            <text class="friend-nick">{{item.fromUser.nickname}}</text>
+            <text wx:if="{{item.fromUser.verifyStatus === 2}}" class="tag tag-green">已认证</text>
+          </view>
+          <view class="muted">{{item.timeText}}</view>
+        </view>
+      </view>
+      <view wx:if="{{item.message}}" class="request-msg">「{{item.message}}」</view>
+      <view class="friend-actions">
+        <view class="btn-mini primary" data-id="{{item.id}}" bindtap="accept">接受</view>
+        <view class="btn-mini ghost" data-id="{{item.id}}" bindtap="reject">拒绝</view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:if="{{loading}}" class="loadmore">加载中…</view>
+</view>

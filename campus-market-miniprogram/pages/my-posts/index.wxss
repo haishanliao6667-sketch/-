@@ -1,0 +1,49 @@
+.post-row {
+  padding: 20rpx;
+}
+
+.thumb {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 12rpx;
+  background: #f2f3f5;
+  flex-shrink: 0;
+}
+
+.post-body {
+  margin-left: 20rpx;
+}
+
+.post-text {
+  font-size: 28rpx;
+  color: #2b2f36;
+  line-height: 1.5;
+}
+
+.post-meta {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+}
+
+.post-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f4f5f7;
+}
+
+.mini-btn {
+  padding: 6rpx 28rpx;
+  font-size: 24rpx;
+  color: #e64340;
+  border: 1rpx solid #f3c4c2;
+  border-radius: 8rpx;
+}
+
+.loadmore {
+  text-align: center;
+  color: #a8adb7;
+  font-size: 22rpx;
+  padding: 20rpx 0 40rpx;
+}

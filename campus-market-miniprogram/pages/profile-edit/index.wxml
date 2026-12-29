@@ -1,0 +1,55 @@
+<view wx:if="{{loading}}" class="empty">加载中…</view>
+
+<view wx:else class="container">
+  <view class="card avatar-card">
+    <view class="avatar-wrap" bindtap="chooseAvatar">
+      <avatar wx:if="{{avatarUrl}}" src="{{avatarUrl}}" size="{{180}}" />
+      <view wx:else class="avatar-big avatar-empty">＋</view>
+      <view class="avatar-mask">{{uploading ? '上传中…' : '更换头像'}}</view>
+    </view>
+    <view class="muted avatar-tip">头像会显示在动态、商品和私信里 · 单张 ≤ 500KB</view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <text class="label">昵称</text>
+      <input class="input" value="{{nickname}}" maxlength="16" data-field="nickname" bindinput="onInput" />
+    </view>
+    <view class="field">
+      <text class="label">签名</text>
+      <input class="input" value="{{signature}}" maxlength="60" placeholder="一句话介绍自己（可不填）" data-field="signature" bindinput="onInput" />
+    </view>
+    <view class="field">
+      <text class="label">校区</text>
+      <picker class="grow" mode="selector" range="{{campuses}}" range-key="name" value="{{campusIndex}}" bindchange="onCampusChange">
+        <view class="input picker-value">
+          {{campusIndex >= 0 && campuses[campusIndex] ? campuses[campusIndex].name : '请选择校区'}}
+        </view>
+      </picker>
+    </view>
+    <view class="field">
+      <text class="label">院系</text>
+      <input class="input" value="{{college}}" placeholder="如 计算机科学与技术学院" data-field="college" bindinput="onInput" />
+    </view>
+    <view class="field">
+      <text class="label">专业</text>
+      <input class="input" value="{{major}}" placeholder="可不填" data-field="major" bindinput="onInput" />
+    </view>
+    <view class="field">
+      <text class="label">年级</text>
+      <input class="input" value="{{grade}}" placeholder="如 2024级" data-field="grade" bindinput="onInput" />
+    </view>
+    <view class="field">
+      <text class="label">楼栋</text>
+      <input class="input" value="{{building}}" placeholder="如 1号宿舍楼（只精确到楼栋）" data-field="building" bindinput="onInput" />
+    </view>
+  </view>
+
+  <view class="muted tip">手机号、学号、真实姓名不在这里改：学号认证信息只能由管理员审核后修改。</view>
+</view>
+
+<view class="save-bar">
+  <view class="btn-primary {{saving || uploading ? 'disabled' : ''}}" bindtap="save">
+    {{saving ? '保存中…' : '保存'}}
+  </view>
+</view>

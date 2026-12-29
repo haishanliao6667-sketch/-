@@ -1,0 +1,144 @@
+<view class="container">
+  <!-- 未登录 -->
+  <view wx:if="{{!loggedIn}}" class="card guest">
+    <view class="guest-title">还没登录</view>
+    <view class="muted guest-sub">未登录也可以浏览社区与集市，登录后才能发布、交易和私信</view>
+    <view class="btn-primary guest-btn" bindtap="goLogin">登录 / 注册</view>
+  </view>
+
+  <!-- 已登录 -->
+  <block wx:else>
+    <view class="card profile">
+      <view class="row">
+        <avatar src="{{avatarFull}}" size="{{110}}" />
+        <view class="grow profile-body">
+          <view class="row">
+            <text class="profile-nick">{{user.nickname}}</text>
+            <text class="tag tag-self {{user.verifyStatus === 2 ? 'tag-green' : 'tag-gray'}}">{{user.verifyStatus === 2 ? '已认证' : (user.verifyStatus === 1 ? '审核中' : (user.verifyStatus === 3 ? '已驳回' : '未认证'))}}</text>
+          </view>
+          <view class="muted">
+            {{user.college || '未填写院系'}}
+            <text wx:if="{{user.grade}}"> · {{user.grade}}</text>
+          </view>
+        </view>
+        <text class="edit-hint" bindtap="goEditProfile">编辑 ›</text>
+      </view>
+
+      <view class="stat-row">
+        <view class="stat" data-key="credit" bindtap="goStat">
+          <view class="stat-num">{{user.creditScore}}</view>
+          <view class="stat-label">信用分</view>
+        </view>
+        <view class="stat" data-key="posts" bindtap="goStat">
+          <view class="stat-num">{{postTotal}}</view>
+          <view class="stat-label">动态</view>
+        </view>
+        <view class="stat" data-key="items" bindtap="goStat">
+          <view class="stat-num">{{myItemTotal}}</view>
+          <view class="stat-label">商品</view>
+        </view>
+        <view class="stat" data-key="friends" bindtap="goStat">
+          <view class="stat-num">{{user.friendCount}}</view>
+          <view class="stat-label">好友</view>
+        </view>
+        <view class="stat" data-key="deals" bindtap="goStat">
+          <view class="stat-num">{{user.dealCount}}</view>
+          <view class="stat-label">成交</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 我的闲置 -->
+    <view class="card">
+      <view class="row-between">
+        <text class="card-title">我的闲置</text>
+        <text class="muted" bindtap="goMyItems">在售 {{myItemTotal}} 件 · 查看全部 ›</text>
+      </view>
+      <view wx:if="{{myItems.length === 0}}" class="muted no-item">还没发布过闲置</view>
+      <scroll-view wx:else scroll-x class="myitem-bar">
+        <view wx:for="{{myItems}}" wx:key="id" class="myitem">
+          <view class="myitem-main" data-id="{{item.id}}" bindtap="openItem">
+            <image wx:if="{{item.cover}}" class="myitem-img" src="{{item.cover}}" mode="aspectFill" />
+            <view wx:else class="myitem-img myitem-placeholder">无图</view>
+            <view class="myitem-title ellipsis-2">{{item.title}}</view>
+            <view class="row-between">
+              <text class="price">¥{{item.priceText}}</text>
+              <text class="tag tag-gray">{{item.statusText}}</text>
+            </view>
+          </view>
+          <!-- 商品管理：下架 / 重新上架 / 删除 -->
+          <view class="myitem-actions">
+            <text
+              wx:if="{{item.canOff}}"
+              class="mini-btn"
+              data-id="{{item.id}}"
+              data-title="{{item.title}}"
+              catchtap="offShelfItem"
+            >下架</text>
+            <text
+              wx:if="{{item.canOn}}"
+              class="mini-btn"
+              data-id="{{item.id}}"
+              catchtap="onShelfItem"
+            >重新上架</text>
+            <text
+              wx:if="{{item.canDelete}}"
+              class="mini-btn danger"
+              data-id="{{item.id}}"
+              data-title="{{item.title}}"
+              catchtap="deleteItem"
+            >删除</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 菜单 -->
+    <view class="card menu">
+      <view class="menu-item" bindtap="goMyReports">
+        <text>我的举报</text><text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goBlocked">
+        <text>黑名单</text><text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goEditProfile">
+        <text>编辑资料 / 头像</text><text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" data-role="buyer" bindtap="goOrders">
+        <text>我买到的</text><text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" data-role="seller" bindtap="goOrders">
+        <text>我卖出的</text><text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goMessages">
+        <text>私信</text>
+        <view class="row">
+          <text wx:if="{{msgUnread > 0}}" class="tag tag-red">{{msgUnread}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+      <view class="menu-item" bindtap="goFriends">
+        <text>好友</text>
+        <view class="row">
+          <text wx:if="{{friendUnread > 0}}" class="tag tag-red">{{friendUnread}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+      <view class="menu-item" bindtap="goNotifications">
+        <text>通知</text>
+        <view class="row">
+          <text wx:if="{{notiUnread > 0}}" class="tag tag-red">{{notiUnread}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+      <view class="menu-item" bindtap="goVerify">
+        <text>学号认证</text><text class="menu-arrow">›</text>
+      </view>
+
+    </view>
+
+    <view class="btn-ghost logout" bindtap="logout">退出登录</view>
+  </block>
+
+  <view class="muted version">校园集市 · 课程设计演示版</view>
+</view>

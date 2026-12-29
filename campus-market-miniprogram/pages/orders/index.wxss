@@ -1,0 +1,114 @@
+.role-bar {
+  display: flex;
+  background: #fff;
+  border-bottom: 1rpx solid #eef0f3;
+}
+
+.role-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 29rpx;
+  color: #8a8f99;
+}
+
+.role-item.active {
+  color: #1f6feb;
+  font-weight: 600;
+  border-bottom: 4rpx solid #1f6feb;
+}
+
+.order-head {
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f4f5f7;
+}
+
+.order-item {
+  margin-top: 20rpx;
+}
+
+.order-img {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 10rpx;
+  background: #f2f3f5;
+  flex-shrink: 0;
+}
+
+.order-img-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a8adb7;
+  font-size: 22rpx;
+}
+
+.order-body {
+  margin-left: 18rpx;
+  overflow: hidden;
+}
+
+.order-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.order-price-row {
+  margin-top: 16rpx;
+}
+
+.code-box {
+  margin-top: 20rpx;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  background: #f0f6ff;
+  text-align: center;
+}
+
+.code-label {
+  font-size: 24rpx;
+  color: #5c6370;
+}
+
+.code-value {
+  margin: 12rpx 0 6rpx;
+  font-size: 56rpx;
+  font-weight: 700;
+  letter-spacing: 12rpx;
+  color: #1f6feb;
+}
+
+.code-tip {
+  font-size: 20rpx;
+}
+
+.remark {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+}
+
+.order-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f4f5f7;
+}
+
+.btn-mini {
+  margin-left: 16rpx;
+  padding: 12rpx 28rpx;
+  border-radius: 28rpx;
+  font-size: 26rpx;
+}
+
+.btn-mini.primary {
+  background: #1f6feb;
+  color: #fff;
+}
+
+.btn-mini.ghost {
+  border: 1rpx solid #d4d8de;
+  color: #5c6370;
+}

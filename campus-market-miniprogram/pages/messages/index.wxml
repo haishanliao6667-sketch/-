@@ -1,0 +1,32 @@
+<view class="top-bar">
+  <view class="top-btn" bindtap="goFriends">好友与申请<text wx:if="{{pendingFriend > 0}}" class="friend-badge">{{pendingFriend}}</text> ›</view>
+</view>
+
+<view class="container">
+  <view wx:if="{{loaded && conversations.length === 0}}" class="empty">
+    还没有私信。先去「好友」加几个同学，或者从商品详情里点「聊一聊」
+  </view>
+
+  <view
+    wx:for="{{conversations}}"
+    wx:key="id"
+    class="card conv"
+    data-index="{{index}}"
+    bindtap="openChat"
+    bindlongpress="onConversationLongPress"
+  >
+    <view class="conv-avatar-wrap">
+      <avatar src="{{item.peerAvatar}}" size="{{92}}" />
+      <view wx:if="{{item.unread > 0}}" class="conv-badge">{{item.unread > 99 ? '99+' : item.unread}}</view>
+    </view>
+    <view class="grow conv-body">
+      <view class="row-between">
+        <text class="conv-nick">{{item.peer.nickname}}</text>
+        <text class="muted">{{item.timeText}}</text>
+      </view>
+      <view class="conv-msg ellipsis">{{item.lastMsgText}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loadmore">加载中…</view>
+</view>

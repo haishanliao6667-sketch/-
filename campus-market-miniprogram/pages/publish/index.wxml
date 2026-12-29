@@ -1,0 +1,117 @@
+<view class="mode-bar">
+  <view class="mode-item {{mode === 'post' ? 'active' : ''}}" data-mode="post" bindtap="switchMode">发动态</view>
+  <view class="mode-item {{mode === 'item' ? 'active' : ''}}" data-mode="item" bindtap="switchMode">发闲置</view>
+</view>
+
+<view class="container">
+  <view class="card">
+    <!-- 板块 / 类目 -->
+    <picker
+      mode="selector"
+      range="{{categories}}"
+      range-key="name"
+      value="{{categoryIndex < 0 ? 0 : categoryIndex}}"
+      bindchange="onCategoryChange"
+    >
+      <view class="row-between picker-row">
+        <text class="picker-label">{{mode === 'item' ? '类目' : '板块'}}</text>
+        <view class="row">
+          <text class="{{categoryIndex < 0 ? 'placeholder' : ''}}" style="position: relative; left: 0rpx; top: -18rpx">
+            {{categoryIndex < 0 ? (mode === 'item' ? '请选择商品类目' : '请选择板块') : categories[categoryIndex].name}}
+          </text>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </picker>
+
+    <view class="divider"></view>
+
+    <!-- 标题 -->
+    <input
+      class="input-title"
+      placeholder="{{mode === 'item' ? '标题，比如「高等数学 第七版」' : '标题（可不填）'}}"
+      value="{{title}}"
+      maxlength="{{mode === 'item' ? 64 : 60}}"
+      bindinput="onTitleInput"
+    />
+
+    <view class="divider"></view>
+
+    <!-- 正文 / 描述 -->
+    <textarea
+      class="input-content"
+      placeholder="{{mode === 'item' ? '描述成色、使用情况、交易地点…' : '说点什么吧，吐槽、求助、失物招领都行'}}"
+      value="{{content}}"
+      maxlength="{{mode === 'item' ? 2000 : 5000}}"
+      auto-height
+      bindinput="onContentInput"
+    />
+  </view>
+
+  <!-- 闲置专有字段 -->
+  <view wx:if="{{mode === 'item'}}" class="card">
+    <view class="row-between field">
+      <text class="picker-label">价格</text>
+      <view class="row">
+        <text class="yen">¥</text>
+        <input class="input-num" type="digit" placeholder="0.00" value="{{price}}" bindinput="onPriceInput" />
+      </view>
+    </view>
+    <view class="row-between field">
+      <text class="picker-label">原价（可不填）</text>
+      <view class="row">
+        <text class="yen">¥</text>
+        <input class="input-num" type="digit" placeholder="0.00" value="{{originalPrice}}" bindinput="onOriginalPriceInput" />
+      </view>
+    </view>
+    <view class="field">
+      <text class="picker-label">成色</text>
+      <picker mode="selector" range="{{conditions}}" range-key="label" value="{{conditionIndex}}" bindchange="onConditionChange">
+        <view class="row picker-value">
+          <text>{{conditions[conditionIndex].label}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+    <view class="field">
+      <text class="picker-label">交易方式</text>
+      <picker mode="selector" range="{{tradeModes}}" range-key="label" value="{{tradeModeIndex}}" bindchange="onTradeModeChange">
+        <view class="row picker-value">
+          <text>{{tradeModes[tradeModeIndex].label}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 图片 -->
+  <view class="card">
+    <view class="row-between">
+      <text class="card-title">图片</text>
+      <text class="muted">{{images.length}}/{{maxImages}} · 单张 ≤ 500KB</text>
+    </view>
+    <view class="image-grid">
+      <view wx:for="{{localImages}}" wx:key="*this" class="image-item">
+        <image class="image-thumb" src="{{item}}" mode="aspectFill" data-index="{{index}}" bindtap="previewImage" />
+        <view class="image-del" data-index="{{index}}" catchtap="removeImage">×</view>
+      </view>
+      <view wx:if="{{images.length < maxImages}}" class="image-add" bindtap="addImages">
+        <text class="image-add-icon">＋</text>
+        <text class="image-add-text">{{uploading ? uploadText : '添加'}}</text>
+      </view>
+    </view>
+    <view class="muted image-tip">微信会先压缩再传；超过 500KB 的会被跳过</view>
+  </view>
+
+  <view class="muted policy">
+    {{mode === 'item'
+      ? '发布闲置需要已完成学号认证；平台只做信息撮合，不经手资金，交易请当面验货、当面交付。'
+      : '发动态需要已完成学号认证；请友善发言，违规内容会被拦截或下架。'}}
+  </view>
+</view>
+
+<view class="submit-bar">
+  <view class="btn-primary submit-btn {{submitting || uploading ? 'disabled' : ''}}" bindtap="submit">
+    {{uploading ? uploadText : (submitting ? '发布中…' : '发布')}}
+  </view>
+</view>
